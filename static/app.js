@@ -4,7 +4,7 @@
    Every search is saved on the device and works offline. */
 (function () {
   "use strict";
-  var VERSION = "2.2";
+  var VERSION = "2.3";
   var $ = function (id) { return document.getElementById(id); };
   var DAYN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   var S = {                      // app state
@@ -58,7 +58,7 @@
     var w = d.web, h = '<div class="webnote"><b>Free timetable</b> from airline and route websites' +
       (w.checked ? ", checked " + esc(w.checked) : "") + ". Days are a typical week and some arrival times are missing. Flights marked FlightAware ✓ are confirmed.";
     if (!w.sheet) h += " <b>The web timetable isn't set up yet.</b>";
-    else if (w.missing) h += " <b>" + w.missing + " airport pair" + (w.missing > 1 ? "s" : "") + " not looked up yet</b>" + (w.queued ? " — queued, checked about three times a day. Come back later." : ".");
+    else if (w.missing) h += " <b>" + w.missing + " airport pair" + (w.missing > 1 ? "s" : "") + " not looked up yet</b>" + (w.queued ? (w.onDemand ? " — being looked up now. Usually ready in 10–20 minutes: tap Refresh or search again." : " — queued, checked about three times a day. Come back later.") : ".");
     if (w.freshPairs) h += '<div class="fabtns"><button class="btn2" id="faDay">Confirm ' + esc(dayName()) + ' with FlightAware (≈US$' + w.faDayUsd.toFixed(2) + ')</button>' +
       '<button class="btn2" id="faWeek">Whole week with FlightAware (≈US$' + w.faWeekUsd.toFixed(2) + ')</button></div>';
     return h + "</div>";

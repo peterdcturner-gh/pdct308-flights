@@ -89,3 +89,9 @@ v2.2 (23 Dec 2026): My routes now kept on the server as well as on each device. 
 save is copied to the cloud (Firestore collection "routes"), so the list appears on the iPad, phone
 and PC alike and survives Safari clearing website data. Each device still keeps its own copy, so
 saved routes still work offline. Deleting a route removes it everywhere.
+
+v2.3 (23 Dec 2026): Web lane on demand. When a big search adds a route to the Requests tab, the app
+starts the "Flights web lane checker" Claude task straight away (its API trigger), instead of
+waiting for the next scheduled run. Results usually in 10-20 minutes. Needs two GitHub repository
+secrets, CHECKER_FIRE_URL and CHECKER_FIRE_TOKEN (Settings > Secrets and variables > Actions);
+without them it falls back to the scheduled runs.

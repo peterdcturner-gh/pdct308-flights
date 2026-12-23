@@ -1,5 +1,5 @@
 #!/bin/bash
-# Flights app v2.2 (pdct308.com/flights) — deploy to Google Cloud Run (Sydney).
+# Flights app v2.3 (pdct308.com/flights) — deploy to Google Cloud Run (Sydney).
 # Run in Cloud Shell from inside the unzipped folder:  bash deploy.sh
 set -e
 PROJECT="${1:-hexta-proxy}"

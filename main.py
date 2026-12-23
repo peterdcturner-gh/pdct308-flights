@@ -1,4 +1,4 @@
-"""Flights between two airports — pdct308.com/flights  (v2.2)
+"""Flights between two airports — pdct308.com/flights  (v2.3)
 
 One Cloud Run service that serves the web app (static/) and a small API:
   GET  /api/search?from=LON&to=NYC&date=2026-12-07[&refresh=1][&fa=1[&day=1]][&confirm=1]
@@ -52,6 +52,9 @@ CONFIRM_OVER = 30                    # ask before a search needing more than thi
 WEB_OVER = int(os.environ.get("WEB_OVER", "4"))   # more fresh airport pairs than this -> free web lane (v2.1)
 WEB_SHEET_ID = os.environ.get("WEB_SHEET_ID", "").strip()
 WEB_MAX_AGE_DAYS = 120               # web timetable rows older than this are re-requested
+CHECKER_URL = os.environ.get("CHECKER_FIRE_URL", "").strip()      # v2.3: start the web lane checker on demand
+CHECKER_TOKEN = os.environ.get("CHECKER_FIRE_TOKEN", "").strip()
+_last_fire = {"t": 0}
 
 app = Flask(__name__, static_folder=None)
 db = firestore.Client(database=os.environ.get("FIRESTORE_DB", "flights"))
@@ -363,7 +366,24 @@ def web_request(fcode, tcode, fa, ta, missing, note=""):
                         (note + " " if note else "") + "Pairs still needed: " + " ".join(missing)]]}
     _session().post(f"{SHEETS}/{WEB_SHEET_ID}/values/Requests!A:F:append",
                     params={"valueInputOption": "RAW", "insertDataOption": "INSERT_ROWS"}, json=body, timeout=20).raise_for_status()
+    fire_checker(key)
     return True
+
+def fire_checker(key):
+    """Start the 'Flights web lane checker' Claude task now instead of waiting for its schedule (v2.3).
+    At most once every 10 minutes; one run handles every pending request."""
+    if not (CHECKER_URL and CHECKER_TOKEN): return False
+    if time.time() - _last_fire["t"] < 600: return True
+    try:
+        r = requests.post(CHECKER_URL, timeout=20, json={"text": f"The app has just requested {key}. Do the pending requests now."},
+                          headers={"Authorization": f"Bearer {CHECKER_TOKEN}", "anthropic-version": "2023-06-01",
+                                   "anthropic-beta": "experimental-cc-routine-2026-04-01", "Content-Type": "application/json"})
+        if r.status_code < 300:
+            _last_fire["t"] = time.time(); return True
+        print("checker fire failed", r.status_code, r.text[:300])
+    except Exception as e:
+        print("checker fire error", e)
+    return False
 
 def day_doc(o, d, day):
     return db.collection("days").document(f"{o}-{d}-{day.isoformat()}")
@@ -418,7 +438,7 @@ def web_result(fcode, tcode, fa, ta, monday, tasks, recheck=False):
         "asOf": min(weeks) if weeks else monday.isoformat(),
         "seasonEnd": season_end(season_of(mid)).isoformat(),
         "web": {"checked": min(checked) if checked else None, "missing": len(missing), "queued": queued,
-                "sheet": sheet_ok, "faDayUsd": round(day_pairs * PRICE_PER_SET, 2),
+                "sheet": sheet_ok, "onDemand": bool(CHECKER_URL and CHECKER_TOKEN), "faDayUsd": round(day_pairs * PRICE_PER_SET, 2),
                 "faWeekUsd": round(fresh_pairs * PRICE_PER_SET * 1.3, 2), "freshPairs": fresh_pairs},
     }
 

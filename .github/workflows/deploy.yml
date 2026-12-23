@@ -25,12 +25,15 @@ jobs:
           service_account: github-deployer@hexta-proxy.iam.gserviceaccount.com
       - uses: google-github-actions/setup-gcloud@v2
       - name: Deploy (2-4 minutes)
+        env:
+          CHECKER_FIRE_URL: ${{ secrets.CHECKER_FIRE_URL }}
+          CHECKER_FIRE_TOKEN: ${{ secrets.CHECKER_FIRE_TOKEN }}
         run: |
           WEB_SHEET=$(grep -oP '^WEB_SHEET="\K[^"]+' deploy.sh)
           gcloud run deploy flights --source . --project hexta-proxy --region australia-southeast1 \
             --allow-unauthenticated --min-instances=0 --max-instances=1 --memory=512Mi --cpu=1 --timeout=1800 \
             --service-account 656642162375-compute@developer.gserviceaccount.com \
-            --set-env-vars="FIRESTORE_DB=flights,SPEND_CAP_USD=10,WEB_SHEET_ID=$WEB_SHEET,WEB_OVER=4" \
+            --set-env-vars="FIRESTORE_DB=flights,SPEND_CAP_USD=10,WEB_SHEET_ID=$WEB_SHEET,WEB_OVER=4,CHECKER_FIRE_URL=$CHECKER_FIRE_URL,CHECKER_FIRE_TOKEN=$CHECKER_FIRE_TOKEN" \
             --set-secrets="FLIGHTAWARE_KEY=flightaware-key:latest,WATCH_TOKEN=flights-watch-token:latest" --quiet
       - name: Save a versioned zip as a GitHub release
         env:
