@@ -1,0 +1,16 @@
+[
+ {
+  "airline": "QF",
+  "number": 1,
+  "from": "SYD",
+  "via": "SIN",
+  "to": "LHR"
+ },
+ {
+  "airline": "QF",
+  "number": 2,
+  "from": "LHR",
+  "via": "SIN",
+  "to": "SYD"
+ }
+]

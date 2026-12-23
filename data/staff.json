@@ -1,0 +1,1825 @@
+{
+"BA": {
+"s": "own",
+"biz": true,
+"fare": "",
+"notes": [
+"Own airline"
+]
+},
+"CJ": {
+"s": "own",
+"biz": true,
+"fare": "",
+"notes": [
+"Own airline"
+]
+},
+"A3": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Medium",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: Aegean staff",
+"Includes accompanied parents and siblings"
+]
+},
+"EI": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"AM": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"AR": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"3S": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"G9": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"3O": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"E5": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"3L": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"KC": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"UU": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"BT": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"SB": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"AC": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Low",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: Air Canada & Star Alliance staff",
+"Includes accompanied parents"
+]
+},
+"TX": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Low",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: Air Caraibes staff",
+"Includes accompanied parents",
+"Premium economy option too"
+]
+},
+"HF": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"YN": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"EN": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"UX": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"AF": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"GL": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"3H": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"AI": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"IX": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"KM": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"MK": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"NM": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"NZ": {
+"s": "yes",
+"biz": true,
+"fare": "ZED High",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: Air NZ & Star Alliance staff"
+]
+},
+"PX": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"YW": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"GZ": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"JU": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"HM": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Low",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"From 15 May 26",
+"Priority: HM staff, then others by check-in time",
+"Includes accompanied parents and siblings"
+]
+},
+"TN": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"8T": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"TS": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"AS": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Low",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: Alaska & oneworld staff by check-in time",
+"Includes accompanied parents and siblings"
+]
+},
+"AZ": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"G4": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"NH": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"6I": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"HP": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"AA": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Low",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: AA staff, then oneworld partners",
+"Children under 6 not allowed in Business",
+"Includes accompanied parents and siblings"
+]
+},
+"DM": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"IZ": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"OZ": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"5O": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"GR": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"OS": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Low",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: Austrian & Star Alliance staff, by check-in time",
+"Accompanied parents at ZED Medium"
+]
+},
+"XP": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"AV": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"AD": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"UP": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"PG": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"NT": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"SN": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Low",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: Brussels & Star Alliance staff, by check-in time",
+"Includes accompanied parents"
+]
+},
+"MX": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Low",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: Breeze staff, then others by check-in time",
+"Includes accompanied parents"
+]
+},
+"MO": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"5T": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"PM": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"9K": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"VR": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"BW": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"CX": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"KX": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"9M": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"GM": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"CI": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"MU": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"DE": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"SS": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"OU": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Low",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: Croatia Airlines staff, by check-in time",
+"Includes accompanied parents"
+]
+},
+"DX": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"DL": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"8J": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"MS": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"LY": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"EA": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"ET": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"EY": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Low",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Listed in Economy, upgraded if available",
+"Priority: Etihad staff, then others by joining date",
+"Check in online via the Etihad app \u2014 no staff travel counter",
+"Includes accompanied parents and siblings"
+]
+},
+"YU": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"4Y": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Low",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: Discover & Star Alliance staff, by check-in time",
+"Includes accompanied parents"
+]
+},
+"EW": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Low",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Listed in Economy, upgraded if available",
+"Priority: Eurowings & Star Alliance staff",
+"Includes accompanied parents"
+]
+},
+"BR": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"FJ": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Low",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: Fiji Airways staff, then oneworld, by check-in time",
+"Includes accompanied parents and siblings"
+]
+},
+"AY": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Low",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: Finnair staff, then oneworld partners",
+"Accompanied parents at ZED Medium"
+]
+},
+"F8": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"FZ": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Low",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: flydubai staff",
+"Includes accompanied parents and siblings"
+]
+},
+"XY": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"BF": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"F9": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"GA": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"G3": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"GF": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Low",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: Gulf Air staff",
+"Includes accompanied parents"
+]
+},
+"H3": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"HA": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"HX": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Medium",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: Hong Kong Airlines staff, then others by check-in time",
+"Includes accompanied parents"
+]
+},
+"UO": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"MR": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"IB": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"FI": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"6E": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"6H": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"JL": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"J9": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"B6": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Low",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: JetBlue staff",
+"Children over 8 only",
+"Includes accompanied parents"
+]
+},
+"JQ": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"3K": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"GK": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"XE": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"KQ": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"M5": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"KL": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"KE": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"KU": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"B0": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Low",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Accompanied parents at ZED Medium"
+]
+},
+"LR": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"LA": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"JJ": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"LP": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"XL": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"4C": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"PZ": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"KK": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"FC": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"LM": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"LO": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Low",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: LOT staff, then others by check-in time",
+"Children under 9 not allowed in Business"
+]
+},
+"LH": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Low",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: Lufthansa Group staff, then others by check-in time",
+"Check in at lufthansa.com",
+"Accompanied parents at ZED Medium"
+]
+},
+"LG": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"MH": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"AE": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"DI": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Low",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: Condor Group staff, then others by check-in time",
+"Includes accompanied parents"
+]
+},
+"ME": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"N0": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"DY": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"D8": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"OA": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"WY": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Low",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: Oman Air staff, then oneworld partners",
+"Mastercard not accepted",
+"Includes accompanied parents and siblings"
+]
+},
+"8P": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"PK": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"P6": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"PC": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"JV": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"PR": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Medium",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: Philippine Airlines staff, then others",
+"Includes accompanied nominated parents"
+]
+},
+"PD": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"PW": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"QF": {
+"s": "yes",
+"biz": true,
+"fare": "ZED High",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: Qantas staff, then oneworld partners",
+"Includes accompanied parents and siblings"
+]
+},
+"QR": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"ND": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"AT": {
+"s": "yes",
+"biz": true,
+"fare": "ZED High",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: Royal Air Maroc staff, then oneworld partners",
+"Children under 18 not allowed in Business",
+"Includes accompanied parents and siblings"
+]
+},
+"BI": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"RJ": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Medium",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: Royal Jordanian staff, then oneworld partners",
+"Includes accompanied nominated parents and siblings"
+]
+},
+"WB": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"SV": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Medium",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: Saudia staff, then others"
+]
+},
+"OV": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"S4": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"SK": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"YR": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"H2": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"QS": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"SA": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"9X": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"WN": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"UL": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"JX": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"SY": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"XQ": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"S6": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"LX": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Low",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: Swiss & Lufthansa Group staff, then others by joining date",
+"Must carry printed e-ticket and listing reference",
+"Use web or kiosk check-in",
+"Includes accompanied parents"
+]
+},
+"TP": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Low",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: TAP & Star Alliance staff",
+"Includes accompanied parents"
+]
+},
+"RO": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"IT": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"TG": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"TJ": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"TO": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"HV": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"X3": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"TK": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"B7": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"UA": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Low",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: United & Star Alliance staff, then others by check-in time",
+"Children under 8 not allowed in Business",
+"Premium cabin on US/Canada domestic flights is very scarce"
+]
+},
+"VN": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"VS": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"VA": {
+"s": "yes",
+"biz": true,
+"fare": "ZED Low",
+"notes": [
+"Standby only, listed via myIDTravel",
+"No refund if downgraded to Economy",
+"Priority: Virgin Australia staff, then others",
+"Onload at flight close, by booking date then check-in time",
+"Track seats in the VA app",
+"Includes accompanied parents and siblings"
+]
+},
+"VB": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"V7": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"VY": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"WP": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"WS": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"WF": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"P5": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"WM": {
+"s": "yes",
+"biz": false,
+"fare": "",
+"notes": [
+"Standby only, listed via myIDTravel",
+"Not on the Business list: Economy only"
+]
+},
+"NK": {
+"s": "no",
+"biz": false,
+"fare": "",
+"notes": [
+"Matrix: agreement ended"
+]
+}
+}

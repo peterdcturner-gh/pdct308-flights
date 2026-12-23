@@ -1,0 +1,154 @@
+{
+"LON": [
+"LHR",
+"LGW",
+"LCY",
+"STN",
+"LTN",
+"SEN"
+],
+"NYC": [
+"JFK",
+"EWR",
+"LGA"
+],
+"PAR": [
+"CDG",
+"ORY",
+"BVA"
+],
+"TYO": [
+"HND",
+"NRT"
+],
+"OSA": [
+"KIX",
+"ITM",
+"UKB"
+],
+"SEL": [
+"ICN",
+"GMP"
+],
+"BJS": [
+"PEK",
+"PKX"
+],
+"SHA": [
+"PVG",
+"SHA"
+],
+"WAS": [
+"IAD",
+"DCA",
+"BWI"
+],
+"CHI": [
+"ORD",
+"MDW"
+],
+"MIL": [
+"MXP",
+"LIN",
+"BGY"
+],
+"ROM": [
+"FCO",
+"CIA"
+],
+"STO": [
+"ARN",
+"BMA",
+"NYO"
+],
+"MOW": [
+"SVO",
+"DME",
+"VKO"
+],
+"BUE": [
+"EZE",
+"AEP"
+],
+"SAO": [
+"GRU",
+"CGH",
+"VCP"
+],
+"RIO": [
+"GIG",
+"SDU"
+],
+"YTO": [
+"YYZ",
+"YTZ"
+],
+"YMQ": [
+"YUL"
+],
+"JKT": [
+"CGK",
+"HLP"
+],
+"BKK": [
+"BKK",
+"DMK"
+],
+"MEL": [
+"MEL",
+"AVV"
+],
+"SYD": [
+"SYD",
+"WSI"
+],
+"IST": [
+"IST",
+"SAW"
+],
+"TPE": [
+"TPE",
+"TSA"
+],
+"DXB": [
+"DXB",
+"DWC"
+],
+"BER": [
+"BER"
+],
+"REK": [
+"KEF",
+"RKV"
+],
+"OSL": [
+"OSL",
+"TRF"
+],
+"MIA": [
+"MIA"
+],
+"HOU": [
+"IAH",
+"HOU"
+],
+"DTT": [
+"DTW"
+],
+"QDF": [
+"DFW",
+"DAL"
+],
+"QSF": [
+"SFO",
+"OAK",
+"SJC"
+],
+"QLA": [
+"LAX",
+"BUR",
+"LGB",
+"SNA",
+"ONT"
+]
+}

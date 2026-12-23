@@ -1,0 +1,74 @@
+Flights between two airports — v1.1 (pdct308.com/flights)
+==========================================================
+Option 29 "Standby Navigator", chosen 2 Dec 2026.
+
+What it does
+- Enter two airport or city codes (LON, NYC expand to every airport in the city; one airport
+  also searches the city's others). Pick a date; shows that week, outbound and return.
+- Operating airlines only — no codeshare flights at all.
+- Phone: Best bets (ranked by standby outlook for a chosen day; Business / Any staff travel /
+  All flights), By airline (one line per airline, tap for details), Plan B chain, My routes.
+- iPad / PC (900px wide and up): table, week-at-a-glance grid, selected flight with Plan B,
+  change watch. Filters: staff travel airlines only, Business available.
+- Every search saved on the device; works offline with "updated" date. Refresh button re-asks.
+- Change watch: tick Watch on a saved route; re-checked on the 1st and 15th (Cloud Scheduler
+  job flights-watch) for the week two weeks ahead; retimes / new / dropped flights listed.
+
+Data
+- FlightAware AeroAPI (Personal tier) /schedules, US$0.02 per page of 15 flights, first US$5 a
+  month free. The service counts every page and stops at US$10 a month (SPEND_CAP_USD).
+- Airport pairs with no flights are remembered for 60 days so they aren't paid for again.
+- A fetched week is reused for 7 days unless Refresh is pressed.
+- Staff travel: data/staff.json, built from the July 26 matrix (all listed airlines eligible)
+  and the Business Class list (fare band, priority, child rules). BA = Own airline.
+  Spirit = agreement ended. To update: edit build_data.py and rerun it, or edit staff.json.
+- Same-number one-stops ("via SIN"): data/via.json (QF1/QF2 seeded — add others there).
+
+Files
+  main.py            server + API          static/      the web app
+  data/              airports, airlines, staff rules, city codes, via list
+  build_data.py      rebuilds data/ (run in Claude's workspace; needs the source files)
+  deploy.sh          bash deploy.sh  (asks for the FlightAware key the first time only)
+
+Access: the app checks the email against the pdct308 Access sheet, card id "flights".
+
+v1.1 (2 Dec 2026): FlightAware Personal allows 10 result sets a minute, so searches now run
+as a step-by-step job (Firestore 'jobs'): the app keeps asking and shows "x of y airport pairs"
+until done. Max one server copy so the rate count is accurate. Refresh skips pairs already
+known to have no flights.
+
+v1.2 (2 Dec 2026): cargo flights (no seats in any cabin) left out.
+
+v1.3 (2 Dec 2026): AUS = every Australian international airport (data/countries.json; replaces
+Austin, Texas). Timetables reused until the season change (last Sunday of March / October) and
+only while the clocks at both ends are the same as when fetched (so daylight-saving changes
+trigger one fresh fetch instead of wrong times). Empty airport pairs remembered for the season.
+Searches needing more than 30 unsaved pairs ask first with a cost estimate. Pre-fill tick on
+saved routes; Cloud Scheduler job flights-prefill (Mondays 0523) keeps them ready for 5 weeks ahead.
+
+v1.4 (2 Dec 2026): regional flights included (QantasLink, Rex etc. were missing, e.g. ABX-SYD QF2202).
+
+v1.5 (2 Dec 2026): phone Best bets filters now Any staff travel / Business / All flights, with
+Any staff travel the default. iPad/PC table shows aircraft names (e.g. B77W = Boeing 777-300ER,
+falling back to the code) and seats per cabin First / Business / Economy instead of Business only.
+Server now keeps First and Economy seat counts; timetables saved before v1.5 show "—" for those.
+
+v1.6 (2 Dec 2026): seats shown as First / Business / Economy (e.g. 8 / 24 / 262) on the phone
+(Best bets list, flight details) and on iPad/PC (table, selected flight). "-" = no such cabin
+(FlightAware gave 0 or nothing); "?" = timetable saved before v1.5, First/Economy not stored -
+press Refresh to fill them in. No premium economy figure (FlightAware doesn't give one).
+
+v1.7 (2 Dec 2026): "Seats F / J / Y" label removed from the phone list, flight details and
+selected-flight panel - just the numbers (e.g. 8 / 24 / 262). Table column heading kept.
+
+v1.8 (2 Dec 2026): README corrected - spend cap is US$10 a month (SPEND_CAP_USD in deploy.sh).
+No app changes.
+
+v1.9 (2 Dec 2026): Outlook gauge removed everywhere (phone list and details, iPad/PC table column
+and selected flight). Best bets still sorted best first behind the scenes. iPad/PC: Selected
+flight and Change watch moved from the right-hand side to the bottom, after the results.
+
+v2.0 (2 Dec 2026): Phone "Best bets" renamed "By Departure Time" - flights for the chosen day now
+listed in order of departure time from the origin airport (earliest first). Seats (F / J / Y) now
+always on their own line (phone list and iPad/PC selected flight). Bottom bar no longer shows the
+"updated" date or FlightAware cost - just the Refresh button.

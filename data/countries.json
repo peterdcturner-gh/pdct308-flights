@@ -1,0 +1,20 @@
+{
+"AUS": {
+"name": "Australia",
+"airports": [
+"SYD",
+"WSI",
+"MEL",
+"AVV",
+"BNE",
+"OOL",
+"PER",
+"ADL",
+"CBR",
+"CNS",
+"DRW",
+"HBA",
+"NTL"
+]
+}
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flights · pdct308</title>
+<meta name="theme-color" content="#0F1B2D">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="stylesheet" href="app.css?v=2.0">
+</head>
+<body>
+<header class="top">
+  <button class="back" id="back" hidden aria-label="Back">‹</button>
+  <h1 id="title">Flights</h1>
+  <button class="link" id="routesBtn">My routes</button>
+</header>
+
+<form class="search" id="search" autocomplete="off">
+  <div class="pair">
+    <label class="fld"><span>From</span>
+      <span class="box"><input id="from" maxlength="3" placeholder="LON" autocapitalize="characters" spellcheck="false">
+      <button type="button" class="x" data-clear="from" aria-label="Clear From">×</button></span></label>
+    <button type="button" class="swap" id="swap" aria-label="Swap From and To">⇄</button>
+    <label class="fld"><span>To</span>
+      <span class="box"><input id="to" maxlength="3" placeholder="NYC" autocapitalize="characters" spellcheck="false">
+      <button type="button" class="x" data-clear="to" aria-label="Clear To">×</button></span></label>
+  </div>
+  <div class="row2">
+    <label class="date">Week of <input type="date" id="date"></label>
+    <button type="submit" class="go" id="go">Search</button>
+  </div>
+  <div class="hint" id="hint">Airport or city codes — LON and NYC search every airport in the city; AUS searches every Australian international airport.</div>
+</form>
+
+<div id="msg" class="msg" hidden></div>
+
+<main id="view"></main>
+
+<footer class="foot" id="foot"></footer>
+
+<dialog id="signin">
+  <form method="dialog" id="signinForm">
+    <h2>Who's using this?</h2>
+    <p>Enter your email. It must be ticked for Flights in the pdct308 Access sheet.</p>
+    <span class="box"><input id="email" type="email" placeholder="you@example.com" required>
+    <button type="button" class="x" data-clear="email" aria-label="Clear email">×</button></span>
+    <button class="go" type="submit">Continue</button>
+  </form>
+</dialog>
+
+<script src="app.js?v=2.0"></script>
+</body>
+</html>
