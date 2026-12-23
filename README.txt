@@ -95,3 +95,7 @@ starts the "Flights web lane checker" Claude task straight away (its API trigger
 waiting for the next scheduled run. Results usually in 10-20 minutes. Needs two GitHub repository
 secrets, CHECKER_FIRE_URL and CHECKER_FIRE_TOKEN (Settings > Secrets and variables > Actions);
 without them it falls back to the scheduled runs.
+
+v2.4 (23 Dec 2026): "Look it up now" button in the yellow web-lane box when a route has been queued.
+It opens the Flights web lane checker in Claude (claude.ai/scheduled-task/trig_01GHqKn5ZYnQeMM2BBSuEit1);
+tap Run now there, then search again in 10-20 minutes.

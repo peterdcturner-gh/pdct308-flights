@@ -1,4 +1,4 @@
-"""Flights between two airports — pdct308.com/flights  (v2.3)
+"""Flights between two airports — pdct308.com/flights  (v2.4)
 
 One Cloud Run service that serves the web app (static/) and a small API:
   GET  /api/search?from=LON&to=NYC&date=2026-12-07[&refresh=1][&fa=1[&day=1]][&confirm=1]
