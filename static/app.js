@@ -4,7 +4,7 @@
    Every search is saved on the device and works offline. */
 (function () {
   "use strict";
-  var VERSION = "2.1";
+  var VERSION = "2.2";
   var $ = function (id) { return document.getElementById(id); };
   var DAYN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   var S = {                      // app state
@@ -17,7 +17,26 @@
   function store(k, v) { try { localStorage.setItem("flights." + k, JSON.stringify(v)); } catch (e) {} }
   function fetchStore(k, d) { try { var v = localStorage.getItem("flights." + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   function routes() { return fetchStore("routes", {}); }
-  function saveRoute(d) { var r = routes(); r[d.from.code + "-" + d.to.code] = { data: d, saved: d.fetched }; store("routes", r); }
+  function saveRoute(d) {
+    var k = d.from.code + "-" + d.to.code, r = routes(); r[k] = { data: d, saved: d.fetched }; store("routes", r);
+    // v2.2: keep a copy on the server too, so the list follows you to every device
+    api("/api/routes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: k, saved: d.fetched, data: d }) }).catch(function () {});
+  }
+  function syncRoutes() {         // v2.2: merge the server's saved routes into this device's copy (newest wins)
+    if (!fetchStore("email", "")) return;
+    api("/api/routes").then(function (j) {
+      if (!j.ok) return;
+      var r = routes(), changed = false;
+      (j.routes || []).forEach(function (x) {
+        if (!r[x.key] || String(r[x.key].saved || "") < String(x.saved || "")) { r[x.key] = { data: x.data, saved: x.saved }; changed = true; }
+      });
+      Object.keys(r).forEach(function (k) {          // routes saved here before v2.2: send them up once
+        if (!(j.routes || []).some(function (x) { return x.key === k; }))
+          api("/api/routes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: k, saved: r[k].saved, data: r[k].data }) }).catch(function () {});
+      });
+      if (changed) { store("routes", r); if (!S.data) { var l = fetchStore("last", null); if (l && r[l]) show(r[l].data); else render(); } else render(); }
+    }).catch(function () {});
+  }
 
   // ---------- helpers ----------
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -92,7 +111,7 @@
     return new Promise(function (resolve) {
       if (fetchStore("email", "")) return resolve();
       var dlg = $("signin");
-      $("signinForm").onsubmit = function () { store("email", $("email").value.trim().toLowerCase()); resolve(); };
+      $("signinForm").onsubmit = function () { store("email", $("email").value.trim().toLowerCase()); resolve(); setTimeout(syncRoutes, 500); };
       dlg.showModal();
     });
   }
@@ -372,7 +391,7 @@
     if (ds.planb) { S.flight = byIdx(ds.planb); S.screen = "planb"; render(); scrollTo(0, 0); return; }
     if (ds.sel) { S.sel = byIdx(ds.sel); render(); return; }
     if (ds.open) { var r = routes()[ds.open]; if (r) { S.dir = "out"; show(r.data); } return; }
-    if (ds.del) { if (confirm("Delete the saved copy of " + ds.del + "?")) { var rr = routes(); delete rr[ds.del]; store("routes", rr); render(); } return; }
+    if (ds.del) { if (confirm("Delete the saved copy of " + ds.del + "?")) { var rr = routes(); delete rr[ds.del]; store("routes", rr); render(); api("/api/routes?key=" + encodeURIComponent(ds.del), { method: "DELETE" }).catch(function () {}); } return; }
     if (t.id === "rfx") { S.routeFilter = ""; render(); return; }
     if (t.id === "swap") { var a = $("from").value; $("from").value = $("to").value; $("to").value = a; return; }
     if (t.id === "back") { S.screen = S.screen === "planb" && S.prev ? S.prev : "list"; S.prev = null; render(); return; }
@@ -419,5 +438,6 @@
   if (last && rr[last]) show(rr[last].data); else render();
   var _save = saveRoute; saveRoute = function (d) { _save(d); store("last", d.from.code + "-" + d.to.code); };
   loadWatch();
+  syncRoutes();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
 })();

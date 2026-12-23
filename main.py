@@ -1,4 +1,4 @@
-"""Flights between two airports — pdct308.com/flights  (v2.1)
+"""Flights between two airports — pdct308.com/flights  (v2.2)
 
 One Cloud Run service that serves the web app (static/) and a small API:
   GET  /api/search?from=LON&to=NYC&date=2026-12-07[&refresh=1][&fa=1[&day=1]][&confirm=1]
@@ -596,6 +596,37 @@ def api_check():
     deny = need_access()
     if deny: return deny
     return jsonify({"ok": True})
+
+# ---------------- My routes kept on the server (v2.2) ----------------
+# Each device still keeps its own copy for offline use; this copy makes the list follow Peter
+# to every device and survive Safari clearing website data.
+def _route_id(email, key):
+    return (email + "|" + key).replace("/", "_")
+
+@app.route("/api/routes", methods=["GET", "POST", "DELETE"])
+def api_routes():
+    deny = need_access()
+    if deny: return deny
+    email = (request.headers.get("X-User-Email") or "").strip().lower()
+    col = db.collection("routes")
+    if request.method == "POST":
+        b = request.get_json(force=True) or {}
+        key, data = str(b.get("key", ""))[:20], b.get("data")
+        if not key or not isinstance(data, dict):
+            return jsonify({"ok": False, "error": "nothing to save"}), 400
+        col.document(_route_id(email, key)).set({"email": email, "key": key, "saved": b.get("saved") or data.get("fetched"),
+                                                 "data": json.dumps(data, separators=(",", ":"))})
+        return jsonify({"ok": True})
+    if request.method == "DELETE":
+        col.document(_route_id(email, str(request.args.get("key", ""))[:20])).delete()
+        return jsonify({"ok": True})
+    out = []
+    for d in col.stream():
+        r = d.to_dict() or {}
+        if r.get("email") != email: continue
+        try: out.append({"key": r["key"], "saved": r.get("saved"), "data": json.loads(r["data"])})
+        except Exception: pass
+    return jsonify({"ok": True, "routes": out})
 
 @app.route("/api/watch", methods=["GET", "POST"])
 def api_watch():

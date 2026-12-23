@@ -84,3 +84,8 @@ v2.1 (23 Dec 2026): Free web lane, to stop hitting the FlightAware limit.
   each showing the cost and asking first. Confirmed day flights show "FlightAware ✓".
 - Refresh on a big route asks the web lane to recheck it. Watch skips big routes (no automatic spend).
 - Deploys now run from GitHub (repository pdct308-flights) - see CLAUDE.md. deploy.sh still works.
+
+v2.2 (23 Dec 2026): My routes now kept on the server as well as on each device. Every search you
+save is copied to the cloud (Firestore collection "routes"), so the list appears on the iPad, phone
+and PC alike and survives Safari clearing website data. Each device still keeps its own copy, so
+saved routes still work offline. Deleting a route removes it everywhere.
