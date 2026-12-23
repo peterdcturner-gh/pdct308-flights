@@ -4,7 +4,7 @@
    Every search is saved on the device and works offline. */
 (function () {
   "use strict";
-  var VERSION = "2.0";
+  var VERSION = "2.1";
   var $ = function (id) { return document.getElementById(id); };
   var DAYN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   var S = {                      // app state
@@ -21,7 +21,7 @@
 
   // ---------- helpers ----------
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function arrT(f) { return f.arr + (f.arrOffset > 0 ? "+" + f.arrOffset : f.arrOffset < 0 ? String(f.arrOffset) : ""); }
+  function arrT(f) { if (!f.arr) return "—"; return f.arr + (f.arrOffset > 0 ? "+" + f.arrOffset : f.arrOffset < 0 ? String(f.arrOffset) : ""); }
   function staffPill(f) {
     var s = f.staff.s;
     if (s === "own") return '<span class="pill p-own">Own airline</span>';
@@ -29,6 +29,22 @@
     if (s === "no") return '<span class="pill p-no">No staff travel</span>';
     return '<span class="pill p-unk">Not in matrix</span>';
   }
+  function srcPill(f) {
+    if (f.faDay) return '<span class="pill p-fa">FlightAware ✓</span>';
+    if (f.web) return '<span class="pill p-web">Web</span>';
+    return "";
+  }
+  function webBanner() {
+    var d = S.data; if (!d || d.source !== "web" || !d.web) return "";
+    var w = d.web, h = '<div class="webnote"><b>Free timetable</b> from airline and route websites' +
+      (w.checked ? ", checked " + esc(w.checked) : "") + ". Days are a typical week and some arrival times are missing. Flights marked FlightAware ✓ are confirmed.";
+    if (!w.sheet) h += " <b>The web timetable isn't set up yet.</b>";
+    else if (w.missing) h += " <b>" + w.missing + " airport pair" + (w.missing > 1 ? "s" : "") + " not looked up yet</b>" + (w.queued ? " — queued, checked about three times a day. Come back later." : ".");
+    if (w.freshPairs) h += '<div class="fabtns"><button class="btn2" id="faDay">Confirm ' + esc(dayName()) + ' with FlightAware (≈US$' + w.faDayUsd.toFixed(2) + ')</button>' +
+      '<button class="btn2" id="faWeek">Whole week with FlightAware (≈US$' + w.faWeekUsd.toFixed(2) + ')</button></div>';
+    return h + "</div>";
+  }
+  function dayName() { var v = $("date").value; if (!v) return "this day"; var d = new Date(v + "T00:00:00"); return DAYN[(d.getDay() + 6) % 7] + " " + d.getDate() + " " + d.toLocaleString("en-GB", { month: "short" }); }
   function bizPill(f) {
     if (f.staff.s !== "own" && f.staff.s !== "yes") return "";
     if (f.staff.biz) return '<span class="pill p-biz">Business' + (f.staff.fare ? " · " + esc(f.staff.fare) : "") + "</span>";
@@ -82,7 +98,7 @@
   }
 
   var searchRun = 0;
-  function doSearch(refresh, confirmed) {
+  function doSearch(refresh, confirmed, fa) {   // fa: undefined (app decides), "week" or "day"
     var f = $("from").value.trim().toUpperCase(), t = $("to").value.trim().toUpperCase(), d = $("date").value;
     if (f.length !== 3 || t.length !== 3) { msg("Enter a three-letter airport or city code in both boxes."); return; }
     var saved = findSaved(f, t), run = ++searchRun;
@@ -91,7 +107,7 @@
       msg("Getting the timetable…", true);
       var step = function () {
         if (run !== searchRun) return;                       // a newer search replaced this one
-        api("/api/search?from=" + f + "&to=" + t + "&date=" + d + (refresh ? "&refresh=1" : "") + (confirmed ? "&confirm=1" : ""))
+        api("/api/search?from=" + f + "&to=" + t + "&date=" + d + (refresh ? "&refresh=1" : "") + (confirmed ? "&confirm=1" : "") + (fa ? "&fa=1" + (fa === "day" ? "&day=1" : "") : ""))
           .then(function (j) {
             if (run !== searchRun) return;
             if (j._status === 403) { $("go").disabled = false; store("email", ""); msg(j.error); return; }
@@ -104,8 +120,8 @@
             if (j.needConfirm) {
               $("go").disabled = false;
               var left = (j.spend.capUsd - j.spend.usd).toFixed(2);
-              if (confirm("This search needs " + j.fresh + " airport pairs that aren't saved yet — about US$" + j.estimateUsd.toFixed(2) +
-                          " of FlightAware's free allowance (US$" + left + " left this month). Go ahead?")) { msg(""); doSearch(refresh, true); }
+              if (confirm((j.dayOnly ? "Checking " + dayName() + " needs " : "This search needs ") + j.fresh + " airport pair" + (j.fresh > 1 ? "s" : "") + " from FlightAware — about US$" + j.estimateUsd.toFixed(2) +
+                          " of the monthly allowance (US$" + left + " left this month). Go ahead?")) { msg(""); doSearch(refresh, true, fa); }
               else msg("Search cancelled — nothing was spent.");
               return;
             }
@@ -146,6 +162,7 @@
       '<button data-dir="ret" class="' + (S.dir === "ret" ? "on" : "") + '">Return ' + esc(dirLabel("ret")) + "</button></div>";
     h += '<div class="seg"><button data-mode="best" class="' + (S.mode === "best" ? "on" : "") + '">By Departure Time</button>' +
       '<button data-mode="airline" class="' + (S.mode === "airline" ? "on" : "") + '">By airline</button></div>';
+    h = webBanner() + h;
     var fl = list();
     if (S.mode === "best") {
       h += '<div class="days">' + DAYN.map(function (n, i) { return '<button data-day="' + i + '" class="' + (S.day === i ? "on" : "") + '">' + n + "</button>"; }).join("") + "</div>";
@@ -159,7 +176,7 @@
         return '<button class="item" data-flight="' + idx(f) + '"><span class="rank">' + (i + 1) + '</span><span class="main">' +
           '<span class="l1"><span class="nm">' + esc(f.airline) + " " + esc(f.flight) + "</span></span>" +
           '<span class="t">' + f.from + " " + f.dep + " → " + f.to + " " + arrT(f) + (f.via ? " via " + esc(f.via) : "") + "</span>" +
-          '<span class="pills">' + staffPill(f) + bizPill(f) + (f.aircraft ? '<span class="small">' + esc(f.aircraft) + "</span>" : "") + "</span>" +
+          '<span class="pills">' + staffPill(f) + bizPill(f) + srcPill(f) + (f.aircraft ? '<span class="small">' + esc(f.aircraft) + "</span>" : "") + "</span>" +
           '<span class="small">' + seatsCell(f) + "</span></span></button>";
       }).join("") + "</div>";
     } else {
@@ -184,7 +201,7 @@
       '<div class="big"><span>' + f.from + " " + f.dep + '</span><span>→</span><span>' + f.to + " " + arrT(f) + "</span></div>" +
       (f.via ? '<div class="small">Stops at ' + esc(f.via) + " (same flight number)</div>" : "") +
       '<div class="dayrow"><span>Days <span class="dd">1234567</span></span><span class="dd">' + f.days + "</span></div>" +
-      '<div class="pills">' + staffPill(f) + bizPill(f) + "</div>" +
+      '<div class="pills">' + staffPill(f) + bizPill(f) + srcPill(f) + "</div>" +
       '<div class="small">' + seatsCell(f) + " (cabin sizes from the timetable, not availability)</div>" +
       '<button class="btn2" data-planb="' + idx(f) + '">If I\'m offloaded: Plan B ›</button></div>';
   }
@@ -272,6 +289,7 @@
   function acName(code) { return AC_NAMES[code] || code || ""; }
   function seatsCell(f) {        // First / Business / Economy, e.g. "8 / 24 / 262"
     // "-" = FlightAware gave 0 or nothing (no such cabin); "?" = timetable saved before v1.5 (First/Economy never stored)
+    if (f.web) return "Seats not known (web timetable)";
     var n = function (x) { return x === undefined ? "?" : (x ? x : "-"); };
     return n(f.firstSeats) + " / " + (f.bizSeats ? f.bizSeats : "-") + " / " + n(f.ecoSeats);
   }
@@ -284,10 +302,11 @@
       '<label><input type="checkbox" id="wStaff"' + (S.wStaff ? " checked" : "") + "> Staff travel airlines only</label>" +
       '<label><input type="checkbox" id="wBiz"' + (S.wBiz ? " checked" : "") + "> Business available</label>" +
       '<span class="small">' + esc(S.data.from.airports.join(" · ")) + " ⇄ " + esc(S.data.to.airports.join(" · ")) + " · week of " + weekLabel() + "</span></div>";
+    h += webBanner();
     h += '<div class="grid2"><div class="left"><div class="panel tbl"><h3>' + esc(dirLabel(S.dir)) + " · " + fl.length + " flights</h3><table><thead><tr>" +
       ["Airline & flight", "From", "Dep", "To", "Arr", "Days  1234567", "Aircraft", "Seats F / J / Y", "Staff travel · Business"].map(function (x) { return "<th>" + x + "</th>"; }).join("") + "</tr></thead><tbody>";
     h += fl.map(function (f) {
-      return '<tr data-sel="' + idx(f) + '" class="' + (S.sel === f ? "sel" : "") + '"><td style="white-space:normal"><b>' + esc(f.airline) + "</b> " + esc(f.flight) + (f.via ? " <span class=small>via " + esc(f.via) + "</span>" : "") + "</td><td>" + f.from + '</td><td class="t">' + f.dep + "</td><td>" + f.to + '</td><td class="t">' + arrT(f) + '</td><td class="dd">' + f.days + "</td><td>" + esc(acName(f.aircraft)) + '</td><td style="white-space:nowrap">' + seatsCell(f) + '</td><td><div class="pills">' + staffPill(f) + bizPill(f) + "</div></td></tr>";
+      return '<tr data-sel="' + idx(f) + '" class="' + (S.sel === f ? "sel" : "") + '"><td style="white-space:normal"><b>' + esc(f.airline) + "</b> " + esc(f.flight) + (f.via ? " <span class=small>via " + esc(f.via) + "</span>" : "") + "</td><td>" + f.from + '</td><td class="t">' + f.dep + "</td><td>" + f.to + '</td><td class="t">' + arrT(f) + '</td><td class="dd">' + f.days + "</td><td>" + esc(acName(f.aircraft)) + '</td><td style="white-space:nowrap">' + seatsCell(f) + '</td><td><div class="pills">' + staffPill(f) + bizPill(f) + srcPill(f) + "</div></td></tr>";
     }).join("") + "</tbody></table>" + (fl.length ? "" : '<div class="empty">No flights match.</div>') + "</div>";
     // week grid
     var bands = ["00", "04", "06", "08", "10", "12", "14", "16", "18", "20", "22"], grid = {};
@@ -308,7 +327,7 @@
     if (S.sel) {
       var f = S.sel, d = runsOn(f, S.day) ? S.day : f.days.search(/\d/), pb = planB(f, d);
       h += '<div style="font-weight:700;font-size:17px">' + esc(f.airline) + " " + esc(f.flight) + '</div><div class="t">' + f.from + " " + f.dep + " → " + f.to + " " + arrT(f) + "</div>" +
-        '<div class="pills" style="margin:6px 0">' + staffPill(f) + bizPill(f) + "</div>" +
+        '<div class="pills" style="margin:6px 0">' + staffPill(f) + bizPill(f) + srcPill(f) + "</div>" +
         '<div class="small">' + esc(f.aircraft) + "</div>" + '<div class="small">' + seatsCell(f) + "</div><ul class=small>" +
         f.staff.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>" +
         '<h3 style="margin-top:10px">Plan B (' + DAYN[d] + ")</h3>" + (pb.length ? pb.map(function (g) {
@@ -359,6 +378,8 @@
     if (t.id === "back") { S.screen = S.screen === "planb" && S.prev ? S.prev : "list"; S.prev = null; render(); return; }
     if (t.id === "routesBtn") { S.screen = "routes"; loadWatch(); render(); return; }
     if (t.id === "refresh") { doSearch(true); return; }
+    if (t.id === "faDay") { doSearch(false, false, "day"); return; }
+    if (t.id === "faWeek") { doSearch(false, false, "week"); return; }
   });
   document.addEventListener("change", function (e) {
     var t = e.target;

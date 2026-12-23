@@ -72,3 +72,15 @@ v2.0 (2 Dec 2026): Phone "Best bets" renamed "By Departure Time" - flights for t
 listed in order of departure time from the origin airport (earliest first). Seats (F / J / Y) now
 always on their own line (phone list and iPad/PC selected flight). Bottom bar no longer shows the
 "updated" date or FlightAware cost - just the Refresh button.
+
+v2.1 (23 Dec 2026): Free web lane, to stop hitting the FlightAware limit.
+- Small searches (up to 4 airport pairs not already saved, e.g. SYD-WLG) still use FlightAware.
+- Bigger searches (AUS, LON, NYC etc.) cost nothing: they use FlightAware weeks already saved,
+  and otherwise the "Flights web lane" Google Sheet (Drive, Claude folder). Missing routes are added
+  to its Requests tab; a scheduled Claude task looks them up on airline/route websites about three
+  times a day and fills the Timetable tab. Web flights show a "Web" tag; seats aren't known and
+  some arrival times are blank.
+- "Confirm <day> with FlightAware" (cheaper, one date) and "Whole week with FlightAware" buttons,
+  each showing the cost and asking first. Confirmed day flights show "FlightAware ✓".
+- Refresh on a big route asks the web lane to recheck it. Watch skips big routes (no automatic spend).
+- Deploys now run from GitHub (repository pdct308-flights) - see CLAUDE.md. deploy.sh still works.

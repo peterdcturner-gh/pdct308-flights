@@ -23,6 +23,7 @@ Every change bumps the version (x.y), and it must be updated **everywhere**:
 ## Costs – do not do these unless I say so
 - Never call FlightAware.
 - Never clear the Firestore cache.
+- Don't edit the Timetable tab of the "Flights web lane" sheet unless I ask (the scheduled task fills it).
 - Both cost money. The spend cap is `SPEND_CAP_USD` in `deploy.sh`.
 
 ## UI conventions
@@ -33,10 +34,13 @@ Every change bumps the version (x.y), and it must be updated **everywhere**:
 - Check Python syntax: `python3 -m py_compile main.py build_data.py`
 - Check JavaScript: `node --check static/app.js`
 
-## Deploying
-- Deploy with: `bash deploy.sh`
+## Deploying (since v2.1)
+- The code lives on GitHub in the private repository pdct308-flights. Pushing to the main branch
+  deploys automatically (.github/workflows/deploy.yml) and saves a versioned zip as a GitHub release.
+- So: commit, then `git push`. No gcloud sign-in needed.
+- Fallback if GitHub is broken: `bash deploy.sh` in Cloud Shell (needs gcloud signed in).
 
-## After deploying
+## After deploying (only when using deploy.sh, not GitHub)
 1. Zip ~/flights as ~/flights-vX.Y.zip (the **new** version):
    ```bash
    cd ~ && rm -f ~/flights-vX.Y.zip && zip -qr ~/flights-vX.Y.zip flights -x '*/__pycache__/*'

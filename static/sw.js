@@ -1,6 +1,6 @@
-// Flights app offline helper v2.0 — caches the app itself; timetables are saved by the app on the device.
-var CACHE = "flights-v2.0";
-var FILES = ["./", "index.html", "app.css?v=2.0", "app.js?v=2.0", "manifest.json", "icon-180.png"];
+// Flights app offline helper v2.1 — caches the app itself; timetables are saved by the app on the device.
+var CACHE = "flights-v2.1";
+var FILES = ["./", "index.html", "app.css?v=2.1", "app.js?v=2.1", "manifest.json", "icon-180.png"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); })); self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); })); }));

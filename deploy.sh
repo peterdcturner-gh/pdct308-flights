@@ -1,11 +1,12 @@
 #!/bin/bash
-# Flights app v2.0 (pdct308.com/flights) — deploy to Google Cloud Run (Sydney).
+# Flights app v2.1 (pdct308.com/flights) — deploy to Google Cloud Run (Sydney).
 # Run in Cloud Shell from inside the unzipped folder:  bash deploy.sh
 set -e
 PROJECT="${1:-hexta-proxy}"
 REGION="australia-southeast1"
 SERVICE="flights"
 DB="flights"
+WEB_SHEET="1IjGoVF7vqHzEVzGLAxvDYEZKS1FANcdPSIKzSPTjWng"   # "Flights web lane" Google Sheet (v2.1)
 gcloud config set project "$PROJECT" >/dev/null
 PNUM=$(gcloud projects describe "$PROJECT" --format='value(projectNumber)')
 SA="${PNUM}-compute@developer.gserviceaccount.com"
@@ -16,7 +17,7 @@ rm -rf src
 
 echo "== 1. Switching on the Google services this needs =="
 gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com \
-  firestore.googleapis.com secretmanager.googleapis.com cloudscheduler.googleapis.com
+  firestore.googleapis.com secretmanager.googleapis.com cloudscheduler.googleapis.com sheets.googleapis.com
 
 echo "== 2. Firestore database '$DB' (stores fetched weeks, spend counter, watch list) =="
 if ! gcloud firestore databases describe --database="$DB" >/dev/null 2>&1; then
@@ -44,7 +45,7 @@ gcloud projects add-iam-policy-binding "$PROJECT" --member="serviceAccount:$SA" 
 echo "== 4. Building and deploying (2-4 minutes) =="
 gcloud run deploy "$SERVICE" --source . --region="$REGION" \
   --allow-unauthenticated --min-instances=0 --max-instances=1 --memory=512Mi --cpu=1 --timeout=1800 \
-  --set-env-vars="FIRESTORE_DB=$DB,SPEND_CAP_USD=10" \
+  --set-env-vars="FIRESTORE_DB=$DB,SPEND_CAP_USD=10,WEB_SHEET_ID=$WEB_SHEET,WEB_OVER=4" \
   --set-secrets="FLIGHTAWARE_KEY=flightaware-key:latest,WATCH_TOKEN=flights-watch-token:latest" --quiet
 URL=$(gcloud run services describe "$SERVICE" --region="$REGION" --format='value(status.url)')
 

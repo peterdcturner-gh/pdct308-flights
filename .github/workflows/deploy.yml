@@ -1,0 +1,42 @@
+# Deploys the Flights app to Cloud Run whenever main changes on GitHub (v2.1).
+# No passwords or keys are stored here: GitHub proves who it is to Google with
+# Workload Identity Federation, and Google only trusts this one repository.
+name: Deploy to Cloud Run
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+permissions:
+  contents: write      # to attach the versioned zip to a GitHub release
+  id-token: write      # to sign in to Google without a stored key
+concurrency: deploy
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the code
+        run: |
+          python3 -m py_compile main.py build_data.py
+          node --check static/app.js
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/656642162375/locations/global/workloadIdentityPools/github/providers/github
+          service_account: github-deployer@hexta-proxy.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Deploy (2-4 minutes)
+        run: |
+          WEB_SHEET=$(grep -oP '^WEB_SHEET="\K[^"]+' deploy.sh)
+          gcloud run deploy flights --source . --project hexta-proxy --region australia-southeast1 \
+            --allow-unauthenticated --min-instances=0 --max-instances=1 --memory=512Mi --cpu=1 --timeout=1800 \
+            --service-account 656642162375-compute@developer.gserviceaccount.com \
+            --set-env-vars="FIRESTORE_DB=flights,SPEND_CAP_USD=10,WEB_SHEET_ID=$WEB_SHEET,WEB_OVER=4" \
+            --set-secrets="FLIGHTAWARE_KEY=flightaware-key:latest,WATCH_TOKEN=flights-watch-token:latest" --quiet
+      - name: Save a versioned zip as a GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(head -1 main.py | grep -oP '\(v\K[0-9.]+')
+          if gh release view "v$V" >/dev/null 2>&1; then V="$V-$(date +%Y%m%d-%H%M)"; fi
+          git archive --format=zip --prefix=flights/ -o "flights-v$V.zip" HEAD
+          gh release create "v$V" "flights-v$V.zip" --title "Flights v$V" --notes "Deployed $(date -u +%Y-%m-%dT%H:%MZ) from ${GITHUB_SHA::7}"

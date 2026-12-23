@@ -104,3 +104,10 @@ dialog h2{margin:0}
   .legend{display:flex;gap:14px;font-size:13px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
   .legend span{display:flex;gap:6px;align-items:center}.legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
 }
+
+/* v2.1 free web lane */
+.webnote{background:#fff8e6;border:1px solid #f0d58a;border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14px;line-height:1.4}
+.fabtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.fabtns .btn2{margin:0}
+.p-web{background:#fff1c9;color:#7a5600}
+.p-fa{background:#dff3e4;color:#1d6b35}

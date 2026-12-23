@@ -1,7 +1,10 @@
-"""Flights between two airports — pdct308.com/flights  (v2.0)
+"""Flights between two airports — pdct308.com/flights  (v2.1)
 
 One Cloud Run service that serves the web app (static/) and a small API:
-  GET  /api/search?from=LON&to=NYC&date=2026-12-07[&refresh=1]   -> that week's timetable, both ways
+  GET  /api/search?from=LON&to=NYC&date=2026-12-07[&refresh=1][&fa=1[&day=1]][&confirm=1]
+        -> that week's timetable, both ways. Big searches (many airport pairs) come from the free
+           web lane (a Google Sheet filled by a scheduled Claude task) unless fa=1 asks FlightAware;
+           fa=1&day=1 asks FlightAware for the chosen date only (cheaper).
   GET  /api/spend                                                -> FlightAware spend this month
   GET  /api/watch            POST /api/watch {from,to,on}        -> change-watch list
   POST /api/watch-run  (header X-Watch-Token)                    -> run by Cloud Scheduler fortnightly
@@ -46,6 +49,9 @@ VIA = load("via.json")
 AIRPORT_TO_METRO = {a: m for m, lst in METROS.items() for a in lst}
 COUNTRIES = load("countries.json")   # e.g. AUS -> Australian international airports
 CONFIRM_OVER = 30                    # ask before a search needing more than this many fresh airport pairs
+WEB_OVER = int(os.environ.get("WEB_OVER", "4"))   # more fresh airport pairs than this -> free web lane (v2.1)
+WEB_SHEET_ID = os.environ.get("WEB_SHEET_ID", "").strip()
+WEB_MAX_AGE_DAYS = 120               # web timetable rows older than this are re-requested
 
 app = Flask(__name__, static_folder=None)
 db = firestore.Client(database=os.environ.get("FIRESTORE_DB", "flights"))
@@ -266,20 +272,179 @@ def finish_task(t, monday, legs):
         db.collection("pairs").document(f"{t['o']}-{t['d']}").set({"empty": not rows, "checked": now, "season": season_of(mid)})
     return rows
 
-def step_search(frm, to, date, force=False, budget_s=22, confirmed=False):
-    """Do up to budget_s seconds of work on a search. Returns (done, payload)."""
+
+# ---------------- free web lane (v2.1) ----------------
+# A Google Sheet shared with this service's account. Tab "Requests": routes waiting to be looked up.
+# Tab "Timetable": one row per flight per airport pair, written by a scheduled Claude task from
+# airline/route websites. Flight "NONE" = checked, no direct flights on that pair.
+SHEETS = "https://sheets.googleapis.com/v4/spreadsheets"
+_sheet_cache = {"t": 0, "rows": None}
+_authed = None
+
+def _session():
+    global _authed
+    if _authed is None:
+        import google.auth
+        from google.auth.transport.requests import AuthorizedSession
+        creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/spreadsheets"])
+        _authed = AuthorizedSession(creds)
+    return _authed
+
+def norm_days(x):
+    """'1234567', '1-3-5-7', '1 3 5 7', '135' -> 7-character '1 3 5 7' style."""
+    got = {int(c) for c in str(x or "") if c in "1234567"}
+    return "".join(str(i) if i in got else " " for i in range(1, 8))
+
+def norm_time(x):
+    t = "".join(c for c in str(x or "") if c.isdigit())
+    return t.zfill(4)[-4:] if t else ""
+
+def web_rows_all():
+    """All Timetable rows, cached for 2 minutes."""
+    if not WEB_SHEET_ID: return []
+    if _sheet_cache["rows"] is not None and time.time() - _sheet_cache["t"] < 120:
+        return _sheet_cache["rows"]
+    r = _session().get(f"{SHEETS}/{WEB_SHEET_ID}/values/Timetable!A2:L5000", timeout=20)
+    r.raise_for_status()
+    rows = []
+    for v in r.json().get("values", []):
+        v = (v + [""] * 12)[:12]
+        o, d = v[0].strip().upper(), v[1].strip().upper()
+        if not o or not d: continue
+        rows.append({"o": o, "d": d, "code": v[2].strip().upper(), "flight": v[3].strip().upper().replace(" ", ""),
+                     "dep": norm_time(v[4]), "arr": norm_time(v[5]), "off": v[6].strip(), "days": norm_days(v[7]),
+                     "ac": v[8].strip().upper(), "source": v[9].strip(), "checked": v[10].strip(), "notes": v[11].strip()})
+    _sheet_cache.update(t=time.time(), rows=rows)
+    return rows
+
+def web_fresh(row):
+    try: return (dt.date.today() - dt.date.fromisoformat(row["checked"][:10])).days <= WEB_MAX_AGE_DAYS
+    except Exception: return False
+
+def web_pair(o, d):
+    """(covered, rows, checked) for one airport pair from the sheet."""
+    got = [x for x in web_rows_all() if x["o"] == o and x["d"] == d and web_fresh(x)]
+    if not got: return False, [], None
+    rows = []
+    for x in got:
+        if x["flight"] in ("NONE", "") or not x["dep"]: continue
+        code = x["code"] or x["flight"][:2]
+        num = x["flight"][2:] if x["flight"].startswith(code) else x["flight"]
+        st = STAFF.get(code, {"s": "unknown", "biz": False, "fare": "", "notes": ["Not in the staff travel matrix"]})
+        try: off = int(x["off"] or 0)
+        except ValueError: off = 0
+        if not x["off"] and x["arr"] and x["arr"] < x["dep"]: off = 1
+        rows.append({"airline": AIRLINES.get(code, code), "code": code,
+                     "flight": f"{code} {num}" if any(ch.isdigit() for ch in code) else f"{code}{num}",
+                     "from": o, "dep": x["dep"], "to": d, "arr": x["arr"], "arrOffset": off,
+                     "days": x["days"], "aircraft": x["ac"], "via": None, "staff": st, "web": True})
+    return True, rows, min(x["checked"][:10] for x in got)
+
+def web_says_none(o, d):
+    """True if the web sheet says this pair has no direct flights (so a FlightAware day check can skip it)."""
+    try:
+        cov, rows, _ = web_pair(o, d)
+        return cov and not rows
+    except Exception:
+        return False
+
+def web_request(fcode, tcode, fa, ta, missing, note=""):
+    """Add the route to the Requests tab unless it's already waiting."""
+    if not WEB_SHEET_ID: return False
+    key = f"{fcode}-{tcode}"
+    r = _session().get(f"{SHEETS}/{WEB_SHEET_ID}/values/Requests!A2:E1000", timeout=20)
+    r.raise_for_status()
+    for v in r.json().get("values", []):
+        v = (v + [""] * 5)[:5]
+        if v[0].strip().upper() == key and v[4].strip().lower() in ("", "pending"):
+            return True
+    now = dt.datetime.now(ZoneInfo("Australia/Sydney")).strftime("%Y-%m-%d %H%M")
+    body = {"values": [[key, " ".join(fa), " ".join(ta), now, "pending",
+                        (note + " " if note else "") + "Pairs still needed: " + " ".join(missing)]]}
+    _session().post(f"{SHEETS}/{WEB_SHEET_ID}/values/Requests!A:F:append",
+                    params={"valueInputOption": "RAW", "insertDataOption": "INSERT_ROWS"}, json=body, timeout=20).raise_for_status()
+    return True
+
+def day_doc(o, d, day):
+    return db.collection("days").document(f"{o}-{d}-{day.isoformat()}")
+
+def merge_days(rows, o, d, monday):
+    """Swap in any FlightAware single-day checks for this pair and week (v2.1)."""
+    for k in range(7):
+        day = monday + dt.timedelta(days=k)
+        doc = day_doc(o, d, day).get().to_dict()
+        if not doc: continue
+        i = day.weekday()
+        kept = []
+        for r in rows:
+            nd = r["days"][:i] + " " + r["days"][i + 1:]
+            if nd.strip(): kept.append({**r, "days": nd})
+        rows = kept + [{**r, "faDay": day.isoformat()} for r in doc["rows"]]
+    return rows
+
+def web_result(fcode, tcode, fa, ta, monday, tasks, recheck=False):
+    """Build a search result for free: FlightAware weeks already saved, else the web sheet."""
+    out, ret, weeks, checked, missing = [], [], [], [], []
+    try:
+        for t in tasks:
+            if t["kind"] != "pair": continue
+            rows = cached_rows(t, monday, False, weeks)
+            if rows is None:
+                cov, rows, chk = web_pair(t["o"], t["d"])
+                if cov:
+                    if chk: checked.append(chk)
+                else:
+                    missing.append(f"{t['o']}-{t['d']}")
+                rows = merge_days(rows, t["o"], t["d"], monday)
+            (out if t["dir"] == "out" else ret).extend(rows)
+        queued = False
+        if missing or recheck:
+            queued = web_request(fcode, tcode, fa, ta, missing, "Recheck requested." if recheck else "")
+        sheet_ok = bool(WEB_SHEET_ID)
+    except Exception as e:
+        raise RuntimeError(f"web timetable sheet: {e}")
+    mid = monday + dt.timedelta(days=2)
+    out.sort(key=lambda r: (r["dep"], r["airline"])); ret.sort(key=lambda r: (r["dep"], r["airline"]))
+    pairs = [t for t in tasks if t["kind"] == "pair"]
+    fresh_pairs = sum(1 for t in pairs if cached_rows(t, monday, False) is None)
+    day_pairs = sum(1 for t in pairs if cached_rows(t, monday, False) is None and not web_says_none(t["o"], t["d"]))
+    return {
+        "ok": True, "done": True, "source": "web",
+        "from": {"code": fcode, "airports": fa, "label": place_label(fcode, fa)},
+        "to": {"code": tcode, "airports": ta, "label": place_label(tcode, ta)},
+        "week": monday.isoformat(),
+        "fetched": dt.datetime.now(ZoneInfo("Australia/Sydney")).strftime("%Y-%m-%d %H%M"),
+        "out": out, "ret": ret, "stats": {"asked": 0, "cached": len(pairs) - fresh_pairs}, "spend": spend_get(),
+        "asOf": min(weeks) if weeks else monday.isoformat(),
+        "seasonEnd": season_end(season_of(mid)).isoformat(),
+        "web": {"checked": min(checked) if checked else None, "missing": len(missing), "queued": queued,
+                "sheet": sheet_ok, "faDayUsd": round(day_pairs * PRICE_PER_SET, 2),
+                "faWeekUsd": round(fresh_pairs * PRICE_PER_SET * 1.3, 2), "freshPairs": fresh_pairs},
+    }
+
+def step_search(frm, to, date, force=False, budget_s=22, confirmed=False, use_fa=None, day_only=False):
+    """Do up to budget_s seconds of work on a search. Returns (done, payload).
+    use_fa: None = decide (small searches FlightAware, big ones the free web lane); True = FlightAware.
+    day_only: with use_fa, ask FlightAware for the chosen date only (v2.1)."""
     fcode, fa = expand(frm)
     tcode, ta = expand(to)
     if not fa: raise ValueError(f"Don't know '{frm}' — use an airport or city code like LHR or LON")
     if not ta: raise ValueError(f"Don't know '{to}' — use an airport or city code like JFK or NYC")
     monday = week_monday(date)
+    if use_fa is None:
+        tasks0 = make_tasks(fa, ta)
+        fresh0 = sum(1 for t in tasks0 if cached_rows(t, monday, force) is None)
+        if fresh0 > WEB_OVER:
+            return True, web_result(fcode, tcode, fa, ta, monday, tasks0, recheck=force)
+    if day_only:
+        return step_day(fcode, tcode, fa, ta, date, monday, budget_s, confirmed)
     jid = f"{fcode}-{tcode}-{monday.isoformat()}" + ("-r" if force else "")
     jref = db.collection("jobs").document(jid)
     job = jref.get().to_dict()
     if not job or (time.time() - job.get("started", 0)) > 3 * 3600:
         tasks = make_tasks(fa, ta)
         fresh = sum(1 for t in tasks if cached_rows(t, monday, force) is None)
-        if fresh > CONFIRM_OVER and not confirmed:
+        if fresh and not confirmed and (fresh > CONFIRM_OVER or use_fa):
             sp = spend_get()
             return False, {"ok": True, "done": False, "needConfirm": True, "fresh": fresh, "total": len(tasks),
                            "estimateUsd": round(fresh * PRICE_PER_SET * 1.3, 2), "spend": sp}
@@ -331,8 +496,47 @@ def step_search(frm, to, date, force=False, budget_s=22, confirmed=False):
         "fetched": dt.datetime.now(ZoneInfo("Australia/Sydney")).strftime("%Y-%m-%d %H%M"),
         "out": out, "ret": ret, "stats": {"asked": job["asked"], "cached": job["cached"]}, "spend": spend_get(),
         "asOf": min(weeks) if weeks else monday.isoformat(),
-        "seasonEnd": season_end(season_of(mid)).isoformat(),
+        "seasonEnd": season_end(season_of(mid)).isoformat(), "source": "flightaware",
     }
+
+def step_day(fcode, tcode, fa, ta, day, monday, budget_s, confirmed):
+    """FlightAware for one date only, both directions; saved per pair and date, then merged
+    over the web timetable for that week (v2.1)."""
+    tasks = [t for t in make_tasks(fa, ta) if t["kind"] == "pair"]
+    jid = f"{fcode}-{tcode}-d{day.isoformat()}"
+    jref = db.collection("jobs").document(jid)
+    job = jref.get().to_dict()
+    if not job or (time.time() - job.get("started", 0)) > 3 * 3600:
+        todo = [t for t in tasks if not day_doc(t["o"], t["d"], day).get().exists
+                and cached_rows(t, monday, False) is None and not web_says_none(t["o"], t["d"])]
+        if todo and not confirmed:
+            return False, {"ok": True, "done": False, "needConfirm": True, "fresh": len(todo), "total": len(tasks),
+                           "estimateUsd": round(len(todo) * PRICE_PER_SET, 2), "spend": spend_get(), "dayOnly": True}
+        job = {"todo": todo, "i": 0, "started": time.time(), "asked": 0}
+    t0 = time.time(); wait = 0
+    try:
+        while job["i"] < len(job["todo"]) and time.time() - t0 < budget_s:
+            t = job["todo"][job["i"]]
+            tz = ZoneInfo(AIRPORTS[t["o"]][3])
+            s = dt.datetime.combine(day, dt.time(0, 0), tz).astimezone(dt.timezone.utc)
+            url = f"{FA_BASE}/schedules/{utc_s(s)}/{utc_s(s + dt.timedelta(days=1))}"
+            params = {"origin": t["o"], "destination": t["d"], "include_codeshares": "false",
+                      "include_regional": "true", "max_pages": 1}
+            legs, _ = fa_page(url, params)      # one day rarely fills more than one page of 15
+            job["asked"] += 1
+            day_doc(t["o"], t["d"], day).set({"rows": summarise(slim(legs)),
+                                              "fetched": dt.datetime.now(dt.timezone.utc).isoformat()})
+            job["i"] += 1
+    except RateWait as rw:
+        wait = rw.secs
+    if job["i"] < len(job["todo"]):
+        jref.set(job)
+        return False, {"ok": True, "done": False, "progress": {"done": job["i"], "total": len(job["todo"])},
+                       "wait": max(2, wait), "spend": spend_get()}
+    jref.delete()
+    res = web_result(fcode, tcode, fa, ta, monday, make_tasks(fa, ta))
+    res["stats"]["asked"] = job["asked"]; res["dayChecked"] = day.isoformat()
+    return True, res
 
 
 _allow_cache = {}
@@ -369,7 +573,9 @@ def api_search():
         date = dt.date.fromisoformat(request.args.get("date") or dt.date.today().isoformat())
         done, res = step_search(request.args.get("from", ""), request.args.get("to", ""), date,
                                 force=request.args.get("refresh") == "1",
-                                confirmed=request.args.get("confirm") == "1")
+                                confirmed=request.args.get("confirm") == "1",
+                                use_fa=True if request.args.get("fa") == "1" else None,
+                                day_only=request.args.get("fa") == "1" and request.args.get("day") == "1")
         return jsonify(res)
     except OverBudget as e:
         return jsonify({"ok": False, "error": str(e), "spend": spend_get()}), 402
@@ -470,6 +676,8 @@ def api_watch_run():
             res = full_search(w["from"], w["to"], target, True)
         except Exception as e:
             done.append(f"{doc.id}: {e}"); continue
+        if res.get("source") == "web":       # big route: no automatic FlightAware spend (v2.1)
+            done.append(f"{doc.id}: web lane route - not watched automatically"); continue
         new = snapshot(res); old = w.get("snapshot") or {}
         changes = []
         if old:
