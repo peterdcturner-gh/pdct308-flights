@@ -4,7 +4,7 @@
    Every search is saved on the device and works offline. */
 (function () {
   "use strict";
-  var VERSION = "2.5";
+  var VERSION = "2.6";
   var $ = function (id) { return document.getElementById(id); };
   var DAYN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   var S = {                      // app state
@@ -34,7 +34,7 @@
         if (!(j.routes || []).some(function (x) { return x.key === k; }))
           api("/api/routes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: k, saved: r[k].saved, data: r[k].data }) }).catch(function () {});
       });
-      if (changed) { store("routes", r); if (!S.data) { var l = fetchStore("last", null); if (l && r[l]) show(r[l].data); else render(); } else render(); }
+      if (changed) { store("routes", r); if (!S.data) { var l = fetchStore("last", null); if (l && r[l]) showSaved(r[l].data); else render(); } else render(); }
     }).catch(function () {});
   }
 
@@ -169,6 +169,10 @@
     return null;
   }
 
+  function showSaved(d) {          // v2.6: a saved copy still waiting on the web lane is re-checked (free) when online
+    show(d);
+    if (navigator.onLine && d && d.source === "web" && d.web && d.web.missing > 0) setTimeout(function () { doSearch(); }, 300);
+  }
   function show(d) {
     S.data = d; S.screen = "list"; S.sel = null;
     var pick = $("date").value ? new Date($("date").value + "T00:00:00") : new Date();
@@ -391,7 +395,7 @@
     if (ds.flight) { S.flight = byIdx(ds.flight); S.screen = "flight"; render(); scrollTo(0, 0); return; }
     if (ds.planb) { S.flight = byIdx(ds.planb); S.screen = "planb"; render(); scrollTo(0, 0); return; }
     if (ds.sel) { S.sel = byIdx(ds.sel); render(); return; }
-    if (ds.open) { var r = routes()[ds.open]; if (r) { S.dir = "out"; show(r.data); } return; }
+    if (ds.open) { var r = routes()[ds.open]; if (r) { S.dir = "out"; showSaved(r.data); } return; }
     if (ds.del) { if (confirm("Delete the saved copy of " + ds.del + "?")) { var rr = routes(); delete rr[ds.del]; store("routes", rr); render(); api("/api/routes?key=" + encodeURIComponent(ds.del), { method: "DELETE" }).catch(function () {}); } return; }
     if (t.id === "rfx") { S.routeFilter = ""; render(); return; }
     if (t.id === "swap") { var a = $("from").value; $("from").value = $("to").value; $("to").value = a; return; }
@@ -436,7 +440,7 @@
   $("date").value = today.toISOString().slice(0, 10);
   var last = fetchStore("last", null);
   var rr = routes();
-  if (last && rr[last]) show(rr[last].data); else render();
+  if (last && rr[last]) showSaved(rr[last].data); else render();
   var _save = saveRoute; saveRoute = function (d) { _save(d); store("last", d.from.code + "-" + d.to.code); };
   loadWatch();
   syncRoutes();

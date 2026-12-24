@@ -101,3 +101,5 @@ It opens the Flights web lane checker in Claude (claude.ai/scheduled-task/trig_0
 tap Run now there, then search again in 10-20 minutes.
 
 v2.5 (24 Dec 2026): The yellow web-lane box (Look it up now / Confirm with FlightAware) moved to the foot of the results on phone and iPad so it's less intrusive.
+
+v2.6 (24 Dec 2026): Opening a saved route (My routes, or the last route when the app opens) that was still waiting on the web lane now re-checks it automatically when online. It's free (no FlightAware); offline you still see the saved copy.
