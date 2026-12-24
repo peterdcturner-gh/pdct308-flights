@@ -4,7 +4,7 @@
    Every search is saved on the device and works offline. */
 (function () {
   "use strict";
-  var VERSION = "2.4";
+  var VERSION = "2.5";
   var $ = function (id) { return document.getElementById(id); };
   var DAYN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   var S = {                      // app state
@@ -183,7 +183,6 @@
       '<button data-dir="ret" class="' + (S.dir === "ret" ? "on" : "") + '">Return ' + esc(dirLabel("ret")) + "</button></div>";
     h += '<div class="seg"><button data-mode="best" class="' + (S.mode === "best" ? "on" : "") + '">By Departure Time</button>' +
       '<button data-mode="airline" class="' + (S.mode === "airline" ? "on" : "") + '">By airline</button></div>';
-    h = webBanner() + h;
     var fl = list();
     if (S.mode === "best") {
       h += '<div class="days">' + DAYN.map(function (n, i) { return '<button data-day="' + i + '" class="' + (S.day === i ? "on" : "") + '">' + n + "</button>"; }).join("") + "</div>";
@@ -212,6 +211,7 @@
           '<span class="pills">' + staffPill(g[0]) + bizPill(g[0]) + "</span></span></button>";
       }).join("") + "</div>";
     }
+    h += webBanner();               // v2.5: at the foot, out of the way
     return h;
   }
   function idx(f) { return S.dir + ":" + list().indexOf(f); }
@@ -323,7 +323,6 @@
       '<label><input type="checkbox" id="wStaff"' + (S.wStaff ? " checked" : "") + "> Staff travel airlines only</label>" +
       '<label><input type="checkbox" id="wBiz"' + (S.wBiz ? " checked" : "") + "> Business available</label>" +
       '<span class="small">' + esc(S.data.from.airports.join(" · ")) + " ⇄ " + esc(S.data.to.airports.join(" · ")) + " · week of " + weekLabel() + "</span></div>";
-    h += webBanner();
     h += '<div class="grid2"><div class="left"><div class="panel tbl"><h3>' + esc(dirLabel(S.dir)) + " · " + fl.length + " flights</h3><table><thead><tr>" +
       ["Airline & flight", "From", "Dep", "To", "Arr", "Days  1234567", "Aircraft", "Seats F / J / Y", "Staff travel · Business"].map(function (x) { return "<th>" + x + "</th>"; }).join("") + "</tr></thead><tbody>";
     h += fl.map(function (f) {
@@ -354,7 +353,7 @@
         '<h3 style="margin-top:10px">Plan B (' + DAYN[d] + ")</h3>" + (pb.length ? pb.map(function (g) {
           return '<div class="small"><b>' + esc(g.flight) + "</b> " + g.from + " " + g.dep + " → " + g.to + " " + arrT(g) + " " + (g.staff.biz ? "· Business" : "· Economy") + (g.from !== f.from ? " · other airport" : "") + "</div>"; }).join("") : '<div class="small">No later staff-travel flights that day.</div>');
     } else h += '<div class="small">Click a row or a block.</div>';
-    h += "</div>" + changesHtml() + "</div></div></div>";
+    h += "</div>" + changesHtml() + "</div></div>" + webBanner() + "</div>";   // v2.5: yellow box at the foot
     return h;
   }
 
