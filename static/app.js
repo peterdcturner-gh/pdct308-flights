@@ -4,7 +4,7 @@
    Every search is saved on the device and works offline. */
 (function () {
   "use strict";
-  var VERSION = "2.6";
+  var VERSION = "2.7";
   var $ = function (id) { return document.getElementById(id); };
   var DAYN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   var S = {                      // app state
@@ -230,9 +230,12 @@
       '<div class="small">' + seatsCell(f) + " (cabin sizes from the timetable, not availability)</div>" +
       '<button class="btn2" data-planb="' + idx(f) + '">If I\'m offloaded: Plan B ›</button></div>';
   }
+  function rulesLink(f) {           // v2.7: jump to that airline on the Airlines tab
+    return f.code ? '<a class="rules" href="airlines/#' + encodeURIComponent(f.code) + '">' + esc(f.airline) + ' listing rules on the Airlines tab ›</a>' : "";
+  }
   function staffCard(f) {
     return '<div class="card"><div class="small" style="font-weight:700;text-transform:uppercase">Staff travel</div><ul>' +
-      f.staff.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + '</ul><div class="small">From your staff travel matrix (Jul 26) and Business list.</div></div>';
+      f.staff.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + '</ul><div class="small">From your staff travel matrix (Jul 26) and Business list.</div>' + rulesLink(f) + '</div>';
   }
   function phoneAirline() {
     var fl = list().filter(function (f) { return f.airline === S.airline; });
@@ -353,7 +356,7 @@
       h += '<div style="font-weight:700;font-size:17px">' + esc(f.airline) + " " + esc(f.flight) + '</div><div class="t">' + f.from + " " + f.dep + " → " + f.to + " " + arrT(f) + "</div>" +
         '<div class="pills" style="margin:6px 0">' + staffPill(f) + bizPill(f) + srcPill(f) + "</div>" +
         '<div class="small">' + esc(f.aircraft) + "</div>" + '<div class="small">' + seatsCell(f) + "</div><ul class=small>" +
-        f.staff.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>" +
+        f.staff.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>" + rulesLink(f) +
         '<h3 style="margin-top:10px">Plan B (' + DAYN[d] + ")</h3>" + (pb.length ? pb.map(function (g) {
           return '<div class="small"><b>' + esc(g.flight) + "</b> " + g.from + " " + g.dep + " → " + g.to + " " + arrT(g) + " " + (g.staff.biz ? "· Business" : "· Economy") + (g.from !== f.from ? " · other airport" : "") + "</div>"; }).join("") : '<div class="small">No later staff-travel flights that day.</div>');
     } else h += '<div class="small">Click a row or a block.</div>';

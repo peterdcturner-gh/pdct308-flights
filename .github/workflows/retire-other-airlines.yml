@@ -1,0 +1,22 @@
+# One-off (run by hand from GitHub > Actions): turns the old Other Airlines app into a redirect
+# to the Flights app's Airlines tab. Safe to run again.
+name: Retire Other Airlines (redirect to Airlines tab)
+on: workflow_dispatch
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  redirect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/656642162375/locations/global/workloadIdentityPools/github/providers/github
+          service_account: github-deployer@hexta-proxy.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Deploy the redirect over the old app
+        run: |
+          gcloud run deploy other-airlines --source retire/other-airlines --project hexta-proxy \
+            --region australia-southeast1 --allow-unauthenticated --min-instances=0 --max-instances=1 \
+            --memory=256Mi --service-account 656642162375-compute@developer.gserviceaccount.com --quiet

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F1B2D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Flights">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<title>Airlines · Flights · pdct308</title>
+<style>
+:root{--ink:#111827;--muted:#4b5563;--line:#eceef1;--ow:#4c2f8f;--seat:#7c4a03;--seatbg:#fdf0d5}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;color:var(--ink);background:#fff;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer}
+.app{display:flex;flex-direction:column;height:100%}
+.navtop{background:#0F1B2D;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 0}
+.navtop .brand{font-size:19px;font-weight:700;margin:0 0 8px}
+.apptabs{display:flex;gap:4px}
+.apptabs a{flex:1;text-align:center;padding:9px 0 10px;color:#cbd5e1;text-decoration:none;font-weight:600;font-size:15px;border-bottom:3px solid transparent}
+.apptabs a.on{color:#fff;border-bottom-color:#E9B23B}
+header{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:8px}
+h1{margin:0;font-size:28px;flex:1}
+.pill{height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--ow);background:#fff;color:var(--ow);font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:5px}
+.pill[aria-pressed=true]{background:var(--ow);color:#fff}
+.info{width:36px;height:36px;border-radius:18px;border:1px solid #d1d5db;background:#fff;font-weight:700;color:var(--muted)}
+.search{position:relative;margin-top:10px}
+.search input{width:100%;height:42px;border:0;border-radius:10px;background:#f1f2f4;padding:0 44px 0 12px;font-size:17px;color:var(--ink)}
+.search input:focus{outline:2px solid var(--ow);outline-offset:1px}
+.clear{position:absolute;right:3px;top:3px;width:36px;height:36px;border:0;background:transparent;font-size:22px;color:var(--muted)}
+.clear[hidden]{display:none}
+main{flex:1;display:flex;min-height:0}
+.list{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:env(safe-area-inset-bottom)}
+.letter{position:sticky;top:0;background:#f6f6f8;padding:4px 16px;font-size:13px;font-weight:700;color:var(--muted);z-index:1}
+.row{border-bottom:1px solid var(--line)}
+.head{width:100%;border:0;background:transparent;min-height:52px;padding:8px 6px 8px 16px;display:flex;align-items:center;gap:8px;text-align:left;color:var(--ink)}
+.nm{flex:1;font-size:17px;line-height:1.25}
+.ended{color:#9ca3af;text-decoration:line-through}
+.lane{width:30px;display:flex;justify-content:center;flex:none}
+.seat{display:inline-flex;align-items:center;justify-content:center;width:30px;height:24px;border-radius:12px;background:var(--seatbg);color:var(--seat)}
+.globe{color:var(--ow);display:flex}
+.code{width:34px;text-align:right;font-size:14px;color:var(--muted);flex:none}
+.det{padding:0 16px 14px;font-size:14px;line-height:1.45;color:#374151;display:flex;flex-direction:column;gap:6px}
+.det b{color:var(--ink)}
+.tag{font-size:11px;font-weight:700;padding:2px 6px;border-radius:4px;margin-right:6px}
+.G{background:#e6f4ea;color:#1f5f30}.B{background:#e7edfd;color:#1e40af}.K,.R{background:#f3f4f6;color:#374151}
+.bizbox{background:#fdf6e3;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.bizbox .t{font-weight:700;color:var(--seat);display:flex;align-items:center;gap:6px}
+.warn{color:#9a3412;font-weight:600}
+.rail{width:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:6px 0;user-select:none;-webkit-user-select:none;touch-action:none}
+.rail a{font-size:11px;font-weight:700;color:var(--ow);text-decoration:none;padding:1px 6px}
+.empty{padding:40px 16px;color:var(--muted);text-align:center}
+dialog{border:0;border-radius:14px;max-width:560px;width:calc(100% - 24px);max-height:85vh;padding:0}
+dialog .in{padding:18px 18px 8px;overflow-y:auto;max-height:calc(85vh - 60px);font-size:14px;line-height:1.5;color:#374151}
+dialog h2{margin:0 0 6px;font-size:18px;color:var(--ink)} dialog h3{margin:16px 0 4px;font-size:15px;color:var(--ink)}
+dialog ul{margin:0;padding-left:18px} dialog li{margin-bottom:4px}
+dialog .close{display:block;width:100%;height:50px;border:0;border-top:1px solid var(--line);background:#fff;font-weight:700;color:var(--ow);font-size:16px}
+.small{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="navtop"><div class="brand">Flights</div>
+    <nav class="apptabs" aria-label="Sections"><a href="../">Flights</a><a href="./" class="on" aria-current="page">Airlines</a></nav></div>
+  <header>
+    <div class="top">
+      <h1>Airlines</h1>
+      <button id="ow" class="pill" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>Oneworld only</button>
+      <button id="infoBtn" class="info" aria-label="General rules and about">i</button>
+    </div>
+    <div class="search">
+      <label for="q" style="position:absolute;left:-9999px">Search airlines</label>
+      <input id="q" type="search" placeholder="Search name or code" autocomplete="off" autocorrect="off" spellcheck="false">
+      <button id="clear" class="clear" aria-label="Clear search" hidden>×</button>
+    </div>
+  </header>
+  <main>
+    <div id="list" class="list"></div>
+    <nav id="rail" class="rail" aria-label="Jump to letter"></nav>
+  </main>
+</div>
+<dialog id="info"><div class="in" id="infoIn"></div><button class="close" id="infoClose">Close</button></dialog>
+<script src="data.js?v=2.7"></script>
+<script>
+(function(){
+const D=window.STAFF_DATA, A=D.airlines;
+const GLOBE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Oneworld"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>';
+const SEATSVG='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l4 12h9"/><path d="M10 10h6"/><path d="M9 15l-2 6"/><path d="M17 15v6"/><path d="M4 21h15"/></svg>';
+const SEAT='<span class="seat" role="img" aria-label="Business standby possible">'+SEATSVG+'</span>';
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const link=s=>esc(s).replace(/(https?:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/([\w.+-]+@[\w-]+\.[\w.]+)/g,'<a href="mailto:$1">$1</a>');
+const COL={G:'GREEN',B:'BLUE',K:'NO COLOUR',R:'RED'};
+const COLTXT={G:'Ticket issued by the airline. Manage in myIDTravel.',B:'BA ticket via MyTravel – a separate listing may be needed.',K:'No colour in the guide – check before booking.',R:'Shown in red in the guide.'};
+const fold=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+A.forEach((a,i)=>{a.id=i;a.key=fold(a.n+' '+a.aka);});
+let st={q:'',ow:false,open:null};
+try{st.ow=localStorage.getItem('ow')==='1';}catch(e){}
+const $=id=>document.getElementById(id), list=$('list'), rail=$('rail'), q=$('q'), clr=$('clear'), owb=$('ow');
+function detail(a){
+  let h='<div class="det">';
+  if(a.note) h+='<div class="'+(a.note==='AGREEMENT ENDED'?'warn':'')+'">'+link(a.note)+'</div>';
+  h+='<div><span class="tag '+a.col+'">'+COL[a.col]+'</span>'+COLTXT[a.col]+'</div>';
+  if(a.fare) h+='<div><b>Fare:</b> '+esc(a.fare)+'</div>';
+  if(a.list) h+='<div><b>Listing:</b> '+link(a.list)+'</div>';
+  if(a.chg) h+='<div><b>Changes:</b> '+link(a.chg)+'</div>';
+  if(a.noms) h+='<div><b>Other nominees:</b> '+esc(a.noms)+'</div>';
+  if(a.na||a.iag) h+='<div><b>NA Subs &amp; IAG Cargo:</b> '+esc(a.na||'–')+' · <b>IAG:</b> '+esc(a.iag||'–')+'</div>';
+  if(a.biz){
+    h+='<div class="bizbox"><div class="t">'+SEATSVG+'Business standby'+(a.biz.fare?' · '+esc(a.biz.fare.replace(' Business Fare','')):'')+'</div>';
+    if(a.biz.extra) h+='<div>'+esc(a.biz.extra)+'</div>';
+    a.biz.notes.forEach(n=>h+='<div>'+esc(n)+'</div>');
+    if(a.bizList) h+='<div class="small">'+esc(a.bizList)+'</div>';
+    h+='<div class="warn">No refund if downgraded to Economy</div></div>';
+  }
+  return h+'</div>';
+}
+function render(){
+  const f=fold(st.q.trim()), fu=st.q.trim().toUpperCase();
+  const rows=A.filter(a=>(!st.ow||a.ow)&&(!f||a.key.includes(f)||a.c===fu||(' '+a.aka.toUpperCase()+' ').includes(' '+fu+' ')));
+  // exact code matches first
+  if(fu) rows.sort((x,y)=>(y.c===fu)-(x.c===fu));
+  let h='',letters=[],last='';
+  rows.forEach(a=>{
+    const L=fu&&rows[0].c===fu&&a===rows[0]&&rows.length>1?'★':fold(a.n[0]).toUpperCase();
+    if(L!==last){last=L;letters.push(L);h+='<div class="letter" id="L-'+(L==='★'?'top':L)+'">'+(L==='★'?'Code match':L)+'</div>';}
+    const open=st.open===a.id;
+    h+='<div class="row"><button class="head" data-id="'+a.id+'" aria-expanded="'+open+'"><span class="nm'+(a.note==='AGREEMENT ENDED'?' ended':'')+'">'+esc(a.n)+'</span><span class="lane">'+(a.biz?SEAT:'')+'</span><span class="lane">'+(a.ow?'<span class="globe">'+GLOBE+'</span>':'')+'</span><span class="code">'+esc(a.c)+'</span></button>'+(open?detail(a):'')+'</div>';
+  });
+  list.innerHTML=h||'<div class="empty">No airlines match “'+esc(st.q)+'”.</div>';
+  rail.innerHTML=letters.filter(l=>l!=='★').map(l=>'<a href="#L-'+l+'" data-l="'+l+'">'+l+'</a>').join('');
+  clr.hidden=!st.q; owb.setAttribute('aria-pressed',st.ow);
+}
+list.addEventListener('click',e=>{const b=e.target.closest('.head');if(!b)return;const id=+b.dataset.id;st.open=st.open===id?null:id;const top=b.getBoundingClientRect().top;render();const nb=list.querySelector('.head[data-id="'+id+'"]');if(nb)list.scrollTop+=nb.getBoundingClientRect().top-top;});
+q.addEventListener('input',()=>{st.q=q.value;st.open=null;render();list.scrollTop=0;});
+clr.addEventListener('click',()=>{st.q='';q.value='';render();q.focus();});
+owb.addEventListener('click',()=>{st.ow=!st.ow;try{localStorage.setItem('ow',st.ow?'1':'0');}catch(e){}render();});
+function jump(l){const el=document.getElementById('L-'+l);if(el)list.scrollTop=el.offsetTop-list.offsetTop;}
+rail.addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();jump(a.dataset.l);}});
+rail.addEventListener('touchmove',e=>{const t=e.touches[0];const el=document.elementFromPoint(t.clientX,t.clientY);if(el&&el.dataset&&el.dataset.l){e.preventDefault();jump(el.dataset.l);}},{passive:false});
+$('infoBtn').addEventListener('click',()=>{
+  const m=D.meta;
+  $('infoIn').innerHTML='<h2>Other Airlines</h2><div class="small">'+esc(m.listing)+'<br>'+esc(m.biz)+'<br>App data '+esc(m.built)+' · v'+esc(m.version)+' · works offline</div>'
+   +'<h3>Icons</h3><ul><li>'+SEAT+' Business standby possible</li><li><span class="globe" style="display:inline-flex;vertical-align:middle">'+GLOBE+'</span> Oneworld fare (non-nominated parents can use Oneworld)</li></ul>'
+   +'<h3>Fare levels</h3><ul><li>ZL – ZED Low</li><li>ZM – ZED Medium</li><li>ZH – ZED High</li></ul>'
+   +'<h3>Listing guide – general</h3><ul>'+D.listingGeneral.map(x=>'<li>'+link(x)+'</li>').join('')+'</ul>'
+   +'<h3>Business standby – general</h3><ul>'+D.bizGeneral.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  $('info').showModal();
+});
+$('infoClose').addEventListener('click',()=>$('info').close());
+function openFromHash(){        // Flights v2.7: ../airlines/#QF opens Qantas
+  const c=decodeURIComponent(location.hash.slice(1)).toUpperCase(); if(!c) return;
+  const a=A.find(x=>x.c===c); if(!a) return;
+  st.q='';q.value='';st.ow=false;st.open=a.id;render();
+  const b=list.querySelector('.head[data-id="'+a.id+'"]'); if(b) list.scrollTop=b.offsetTop-list.offsetTop-8;
+}
+render(); openFromHash(); window.addEventListener('hashchange',openFromHash);
+if('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js',{scope:'../'});
+})();
+</script>
+</body>
+</html>

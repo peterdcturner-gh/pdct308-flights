@@ -1,4 +1,4 @@
-"""Flights between two airports — pdct308.com/flights  (v2.6)
+"""Flights between two airports — pdct308.com/flights  (v2.7)
 
 One Cloud Run service that serves the web app (static/) and a small API:
   GET  /api/search?from=LON&to=NYC&date=2026-12-07[&refresh=1][&fa=1[&day=1]][&confirm=1]
@@ -753,6 +753,14 @@ def api_watch_run():
 @app.get("/")
 def index():
     return send_from_directory(os.path.join(HERE, "static"), "index.html")
+
+@app.get("/airlines")
+@app.get("/airlines/")
+def airlines_page():                 # v2.7: the Airlines tab (formerly the Other Airlines app)
+    if not request.path.endswith("/"):
+        from flask import redirect
+        return redirect("/airlines/", 301)
+    return send_from_directory(os.path.join(HERE, "static", "airlines"), "index.html")
 
 @app.get("/<path:p>")
 def static_files(p):

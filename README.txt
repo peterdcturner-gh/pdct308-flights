@@ -103,3 +103,10 @@ tap Run now there, then search again in 10-20 minutes.
 v2.5 (24 Dec 2026): The yellow web-lane box (Look it up now / Confirm with FlightAware) moved to the foot of the results on phone and iPad so it's less intrusive.
 
 v2.6 (24 Dec 2026): Opening a saved route (My routes, or the last route when the app opens) that was still waiting on the web lane now re-checks it automatically when online. It's free (no FlightAware); offline you still see the saved copy.
+
+v2.7 (24 Dec 2026): Flights and Other Airlines merged. New Flights | Airlines tabs. The Airlines tab is the
+former Other Airlines app (188 airlines from the July 2026 listing guide and 8 May 2026 Business list: search,
+A-Z rail, Oneworld only, info panel; works offline). A flight's details link to that airline's card
+(airlines/#QF). The Flights tab's staff travel badges now come from the same data (tools/make_staff.py),
+with Peter's exceptions (Qantas unrestricted, Garuda NA-subs line not applying). Old app address redirects
+here (GitHub Actions > "Retire Other Airlines"). Offline helper now caches the right version and the Airlines tab.

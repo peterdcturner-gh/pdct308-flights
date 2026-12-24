@@ -114,3 +114,8 @@ dialog h2{margin:0}
 .lookup{display:inline-flex;align-items:center;padding:0 14px;text-decoration:none;color:var(--blue);font-weight:700}
 .fabtns .small{align-self:center}
 .webnote{margin:18px 10px 10px}
+/* v2.7 Flights | Airlines tabs */
+.apptabs{display:flex;gap:4px;background:var(--navy);padding:0 16px;position:sticky;top:0;z-index:4}
+.apptabs a{flex:1;text-align:center;padding:2px 0 10px;color:#cbd5e1;text-decoration:none;font-weight:600;font-size:15px;border-bottom:3px solid transparent}
+.apptabs a.on{color:#fff;border-bottom-color:#E9B23B}
+.rules{display:inline-block;margin-top:6px;font-weight:700;color:var(--blue);text-decoration:none}

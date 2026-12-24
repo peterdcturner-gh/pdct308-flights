@@ -50,3 +50,13 @@ Every change bumps the version (x.y), and it must be updated **everywhere**:
    curl -sf -X POST -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "x-goog-user-project: hexta-proxy" -F "metadata={\"name\":\"flights-vX.Y.zip\",\"parents\":[\"1-CCqdXwq_Do8UfDcQZt_6hDNyEzPLq_y\"]};type=application/json" -F "file=@$HOME/flights-vX.Y.zip;type=application/zip" 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,size' && echo && echo UPLOADED
    ```
    If ~/backup-to-drive.sh changes, follow that script instead of the copy above.
+
+## Staff travel guides (Airlines tab, since v2.7)
+- The Airlines tab (static/airlines/) is the former Other Airlines app. Its data, static/airlines/data.js,
+  comes from Peter's two PDFs in Drive > Claude > Staff Travel ("Listing guide on other carriers" and
+  "Business Class Standby All Airlines").
+- When Peter says the guides are updated: rebuild data.js from the new PDFs (same structure: listingGeneral,
+  bizGeneral, airlines[{n,c,aka,col,ow,fare,list,chg,noms,na,iag,note,bizList,biz{fare,notes,extra}}], meta),
+  update meta (guide names, built date, version), then run `python3 tools/make_staff.py` so the Flights tab's
+  badges (data/staff.json) match. Check its list of changes with Peter before pushing.
+- build_data.py no longer owns data/staff.json - don't re-run its staff section.
